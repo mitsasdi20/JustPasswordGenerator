@@ -23,7 +23,7 @@ symbols = "!@#$%^&*()<>.?/:;[{}]€"
 - digits
 - symbols
 ## Encryption
-it uses caesar encryption to Encrypt / Decrypt
+it uses caesar encryption to Encrypt / Decrypt.
 You can adjust the key from the slider
 
 ![encrypt.gif](readme-assets/Encrypt.gif)
