@@ -36,7 +36,6 @@ symbols = "!@#$%^&*()<>.?/:;[{}]€"
 
 levels = {"Low": lower + upper, "Medium": lower + upper + digits, "Strong":lower + upper + digits + symbols}
 ALPHABET = levels["Strong"]
-KEY = 3
 
 def generate():
     chars = levels[difficulty_seg.get()]
@@ -48,17 +47,19 @@ def generate():
 
 def caesar(text, shift):
     result = ""
-    for a  in text:
+    shift = int(shift)
+    for a in text:
         result += ALPHABET[(ALPHABET.index(a) + shift) % len(ALPHABET)]
     return result
 
 def encrypt():
     ent_enc.delete(0, "end")
-    ent_enc.insert(0, caesar(ent_pass.get(), KEY))
+    ent_enc.insert(0, caesar(ent_pass.get(), sl_KEY.get()))
 
 def decrypt():
-    ent_enc.delete(0, "end")
-    ent_enc.insert(0, caesar(ent_pass.get(), -KEY))
+    encrypted_password = ent_enc.get()
+    ent_pass.delete(0, "end")
+    ent_pass.insert(0, caesar(encrypted_password, -sl_KEY.get()))
 
 def clear():
     ent_enc.delete(0, "end")
@@ -80,10 +81,27 @@ Title = ctk.CTkLabel(
 Title.grid(row=1, column=1, sticky="n")
 
 # - - - - - - - - - - - - - - Frame - - - - - - - - - - - - - - - #
-frame = ctk.CTkFrame(window, width=400, height=400)
-# frame.place(x=200, y=85)
+frame = ctk.CTkFrame(window, width=400, height=450)
+
 frame.grid(row=2, column=1, pady=10, padx=10)
 #-----------------------------------------------------------------#
+
+sl_KEY = ctk.CTkSlider(
+    frame,
+    from_=1,
+    to=23,
+    number_of_steps=22,
+    command=lambda value: lbl_KEY.configure(text=f"KEY: {int(value)}")
+)
+sl_KEY.grid(row=2, column=1, padx=10, pady=10)
+sl_KEY.set(3)
+
+
+lbl_KEY = ctk.CTkLabel(
+    frame,
+    text=f'KEY: 3',
+)
+lbl_KEY.grid(row=2, column=0, padx=10, pady=10)
 
 
 lbl_len = ctk.CTkLabel(
@@ -174,7 +192,6 @@ btn_copy = ctk.CTkButton(
     command=copy,
 )
 btn_copy.grid(row=10, column=1, pady=5)
-
 
 # --------------------------------------------------------------------------------------------------------------------#
 window.resizable(False, False)
