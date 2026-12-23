@@ -176,12 +176,6 @@ btn_copy = ctk.CTkButton(
 btn_copy.grid(row=10, column=1, pady=5)
 
 
-
-
-
-
-
-
 # --------------------------------------------------------------------------------------------------------------------#
 window.resizable(False, False)
 window.geometry("370x550")
