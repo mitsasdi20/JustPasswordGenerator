@@ -1,6 +1,6 @@
 # Just Password Generator
 ## A python App to generate passwords and encypt them!
-![img.png](readme-assets/img.png)
+![Generate.gif](readme-assets/Generate.gif)
 
 ### Password Numbers / Symbols
 ```commandline
@@ -23,7 +23,7 @@ symbols = "!@#$%^&*()<>.?/:;[{}]€"
 - digits
 - symbols
 ## Encryption
-This app uses Caesar encryption with key 3
+![encrypt.gif](readme-assets/Encrypt.gif)
 
 
 
